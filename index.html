@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NourishFit QR Generator</title>
+  <style>
+    body { font-family: Arial; max-width: 400px; 
+           margin: auto; padding: 20px; }
+    input, select { width: 100%; padding: 10px; 
+                    margin: 8px 0; font-size: 16px; }
+    button { width: 100%; padding: 15px; 
+             background: #4CAF50; color: white; 
+             font-size: 18px; border: none; 
+             border-radius: 8px; cursor: pointer; }
+    #qrResult { text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h2>🥗 NourishFit — Generate Your QR Code</h2>
+  <p>Fill in your details once to get your personal QR code.</p>
+
+  <input type="text"   id="name"   placeholder="Full Name" />
+  <input type="number" id="age"    placeholder="Age" />
+  <select id="sex">
+    <option value="">-- Select Sex --</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+  </select>
+  <input type="number" id="height" placeholder="Height (cm)" />
+  <input type="number" id="weight" placeholder="Weight (kg)" />
+
+  <button onclick="generateQR()">Generate My QR Code</button>
+
+  <div id="qrResult"></div>
+
+  <script>
+    function generateQR() {
+      const name   = document.getElementById('name').value;
+      const age    = document.getElementById('age').value;
+      const sex    = document.getElementById('sex').value;
+      const height = document.getElementById('height').value;
+      const weight = document.getElementById('weight').value;
+
+      if (!name || !age || !sex || !height || !weight) {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      const data = `${name}|${age}|${sex}|${height}|${weight}`;
+      const qrURL = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(data)}`;
+
+      document.getElementById('qrResult').innerHTML = `
+        <h3>Your Personal QR Code:</h3>
+        <img src="${qrURL}" alt="Your QR Code" width="250"/>
+        <p>📸 Screenshot or long-press to save this QR code to your phone gallery.</p>
+        <p><b>You only need to do this once!</b></p>
+      `;
+    }
+  </script>
+</body>
+</html>
